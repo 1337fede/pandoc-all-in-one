@@ -28,17 +28,16 @@ docker run --rm \
   --entrypoint /bin/sh \
   jakobkmar/pandoc-all-in-one \
   -c '
-    cp /_assets/frontmatter.yaml .
-    cp /_assets/latex-header.tex .
-    cp /_assets/mermaid.lua .
+    mkdir -p /data/pandoc_config
+    cp /_assets/frontmatter.yaml /data/pandoc_config/
+    cp /_assets/latex-header.tex /data/pandoc_config/
+    cp /_assets/mermaid.lua /data/pandoc_config/
 
     pandoc "$1" \
-      --from=markdown+lists_without_preceding_blankline+implicit_figures \
-      -L mermaid.lua \
-      -L include-code-files/include-code-files.lua \
-      -L diagram-generator/diagram-generator.lua \
-      --metadata-file=/_assets/frontmatter.yaml \
-      --include-in-header=/_assets/latex-header.tex \
+      --from=markdown+mark+lists_without_preceding_blankline+implicit_figures \
+      -L /data/pandoc_config/mermaid.lua \
+      --metadata-file=/data/pandoc_config/frontmatter.yaml \
+      --include-in-header=/data/pandoc_config/latex-header.tex \
       --bibliography="bibliography.bib" \
       --citeproc \
       --verbose \
