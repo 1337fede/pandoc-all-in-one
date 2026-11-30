@@ -32,9 +32,11 @@ docker run --rm \
     cp /_assets/frontmatter.yaml /data/pandoc_config/
     cp /_assets/latex-header.tex /data/pandoc_config/
     cp /_assets/mermaid.lua /data/pandoc_config/
+    cp /_assets/include-files.lua /data/pandoc_config/
 
     pandoc "$1" \
       --from=markdown+mark+lists_without_preceding_blankline+implicit_figures \
+      --lua-filter=/data/pandoc_config/include-files.lua \
       -L /data/pandoc_config/mermaid.lua \
       --metadata-file=/data/pandoc_config/frontmatter.yaml \
       --include-in-header=/data/pandoc_config/latex-header.tex \
