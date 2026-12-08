@@ -19,7 +19,7 @@ init: {
 } 
 }%%
 
-flowchart LR
+flowchart TD
 classDef yellow fill:#fff700, color:#000000, stroke:#fff700;
 classDef specs fill:#ffffff, color:#000000, stroke:#000000;
 classDef hw fill:#d1d1d1, stroke:#d1d1d1, text-align:center, font-weight: bold;
@@ -29,22 +29,22 @@ classDef sensor fill:#ff009d, color:#ffffff, stroke:#ff009d, text-align:center, 
 %% Archive
 
 A0("
-Text 
+Notes on Article 
 (.MD)
 ")
 
 A1("
-Portable Documents 
+Portable Document 
 (.PDF)
 ")
 
 A2("
-Images 
+Image / Screenshot
 (.JPEG, .PNG, ...)
 ")
 
 A3("
-Videos 
+Video 
 (.MP4, ...)
 ")
 
@@ -53,7 +53,6 @@ Database
 (.JSON)
 ")
 
-
 %% Middlemen
 
 D0("
@@ -61,7 +60,17 @@ Bibliography
 (.BIB)
 ")
 
+D00("
+Bibliography 
+(.BIB)
+")
+
 D1("
+Descriptions 
+(.MD)
+")
+
+D11("
 Descriptions 
 (.TEX)
 ")
@@ -83,13 +92,18 @@ D6("
 ")
 
 D7("
-<b>Joplin</b>
+<b>Day-to-day notes manager</b>
+(Joplin)
 ")
 
 D8("
-<b>Fonts</b>
+<b>Fonts (.TTF)</b>
 ")
 
+D9("
+Lua Filters
+(.LUA)
+")
 
 %% Formats
 
@@ -111,6 +125,11 @@ Template
 
 F3("
 .PPT
+")
+
+F5("
+LaTeX Header 
+(.TEX)
 ")
 
 %% Outputs
@@ -141,15 +160,40 @@ Webpage
 
 Z5("
 Structured 
-Notes with
+Note with
 citations
+and links
 (.MD)
 ")
 
 Z6("
 Mermaid 
-Diagrams 
+Diagram 
 (.MD)
+")
+
+Z10("
+LaTeX Document 
+(.TEX)
+")
+
+Z101("
+LaTeX Document 
+(.TEX)
+")
+
+Z7("
+Backup 
+(.ZIP)
+")
+
+Z8("
+Temporary file
+(keep or delete)
+")
+
+Z9("
+pandoc_config backup folder
 ")
 
 %% Translators
@@ -161,11 +205,12 @@ B0("
 
 B1("
 <b>IDE</b>
-+ markdownPreview Enhanced
+(VSCode + markdownPreview Enhanced )
 ")
 
 B2("
 <b>Reference Manager</b>
+(Zotero)
 ")
 
 B3("
@@ -173,86 +218,91 @@ B3("
 JSON-to-TeX
 ")
 
-%% Visualisers
+B4("
+<b>LaTeX Editor</b>
+(TeXstudio/Overleaf)
+")
 
-S1{{"
-<b>Cross-platform GUI</b>: Zotero
-"}}
+subgraph project-folder
+            _assets
+            _dump
+            
+            Z5
+            Z6
+            Z9
+            Z10
+            D00
+        end
 
-S2{{"
-<b>Cross-platform GUI</b>: TeXstudio
-"}}
-
-S3{{"
-<b>Cross-platform GUI</b>: VSCode
-"}}
+subgraph _dump
+            Z8
+        end
 
 subgraph _assets
             A0
             A1
             A2
             A3
-            Z5
-            Z6
+            Z7
         end
 
-subgraph AAAAMMYY_snapshots
-            F1
+subgraph system-wide_assets
             F2
+            F5
             D1
             D2
             D0
-            B3
             A4
+            D8
+            D9
         end
 
-subgraph system-wide installs
-    D6
+subgraph pandoc-all-in-one
+    B0
     D3
-    S2 x--x B0
-    S3 x--x B1
-    S1 x--x B2
 end
 
-A0 --> D3 --> D1
-A0 --> B1
+subgraph federico-bordoni-portfolio
+    F1
+    D6
+end
 
-A2 --> B0
-A2 --> B1
-A3 --> D3
-D2 --> B1
-D6 --> Z4
-F1 --> D6
-F2 --> D6
-A2 --> D6
-A3 --> D6
-D1 --> D6
-Z5 --> D3
+subgraph federico-bordoni-shortcv
+    B3 --> D11 --> Z101
+end
+
+
+B2 --> D0
+
+B2 --> D00
 Z6 --> Z5
-Z4 --> F3--> Z1
+D00 --> Z5 --> B1
+_assets --> Z5 --> pandoc-all-in-one --> Z9
+system-wide_assets  --> pandoc-all-in-one --> F0
+F0 .-> Z0
+F0 .-> Z2
+F0 .-> Z3
 
-A0 --> B0 
-D3 --> F0 --> Z0
-F0 --> Z2
-F0 --> Z3
-A1 --> B2
-A1 --> A0
-B2 --> A4
-B2 --> D0 --> B0
-D0 --> B1
-D1 --> B0
-B0 --> F0
+system-wide_assets  --> federico-bordoni-portfolio
 
-B1 --> Z5
-B1 --> Z6
-A4 --> B3 --> D1
+Z10 --> B4
+D00 --> B4
+_assets --> B4 --> F0
+
+federico-bordoni-portfolio .-> Z4
+federico-bordoni-portfolio --> F3 .-> Z1
+
+
+D1 --> A4 
+system-wide_assets --> federico-bordoni-shortcv --> F0
 
 
 %% Styling
-class A0,A1,A2,A3,A4,D0,Z5,Z6,F1,F2,D1,D2 hw
+class A0,A1,A2,A3,A4,D0,Z5,Z6,Z7,Z8,Z10,F1,F2,F5,D1,D2,D8,Z9,D9,D00,D11,Z101 hw
 class F0,F3 cable
-class Z0,Z1,Z2,Z3,Z4,Z7 sensor
-class S1,S2,S3,B0,B1,B2,B3,D3,D6 specs
+class Z0,Z1,Z2,Z3,Z4 sensor
+class S1,S2,S3,S4,B0,B1,B2,B3,B4,D3,D6,D7 yellow
+class system-wide_assets,project-folder,_dump,_assets,pandoc-all-in-one,federico-bordoni-shortcv,federico-bordoni-portfolio specs
 
 
 linkStyle default stroke:#f7570c, stroke-width:2px

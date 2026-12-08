@@ -33,18 +33,20 @@ docker run --rm \
     cp /_assets/latex-header.tex /data/pandoc_config/
     cp /_assets/mermaid.lua /data/pandoc_config/
     cp /_assets/include-files.lua /data/pandoc_config/
+    cp /_assets/formatting-filter.lua /data/pandoc_config/
 
     pandoc "$1" \
       --from=markdown+mark+lists_without_preceding_blankline+implicit_figures \
       --lua-filter=/data/pandoc_config/include-files.lua \
+      --lua-filter=/data/pandoc_config/formatting-filter.lua \
       -L /data/pandoc_config/mermaid.lua \
       --metadata-file=/data/pandoc_config/frontmatter.yaml \
       --include-in-header=/data/pandoc_config/latex-header.tex \
       --bibliography="bibliography.bib" \
       --citeproc \
-      --verbose \
       --pdf-engine=lualatex \
       -o "$2"
   ' sh "$INPUT" "$OUTPUT"
+# Add --verbose in the command above if debugging is needed
 
 echo "Generated: $NOTES/$OUTPUT"
