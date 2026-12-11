@@ -24,11 +24,13 @@ docker run --rm \
   -v "$NOTES:/data" \
   -v "$ASSETS:/_assets:ro" \
   -v "$ASSETS/fonts:/fonts:ro" \
+  -v "$(realpath ./build.sh):/build.sh:ro" \
   -w /data \
   --entrypoint /bin/sh \
   jakobkmar/pandoc-all-in-one \
   -c '
     mkdir -p /data/pandoc_config
+    cp /build.sh /data/pandoc_config/
     cp /_assets/frontmatter.yaml /data/pandoc_config/
     cp /_assets/latex-header.tex /data/pandoc_config/
     cp /_assets/mermaid.lua /data/pandoc_config/
